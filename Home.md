@@ -90,7 +90,7 @@ apt install webmin</code></pre>
 <pre><code>ssh -L 10000:$ip_or_vm:10000 -N $user</code></pre>
 
 <h2>Clone Custom Modules</h2>
-<p>Now it's the moment to clone repositories, we usually use <code><a href="https://github.com/OCA/web/tree/17.0/web_responsive">web_responsive</a></code> that it's an addon from <a href="https://odoo-community.org/">OCA<a>, so your first repo should be <a href="https://github.com/OCA/web/">/OCA/web</a>.</p>
+<p>Now it's the moment to clone repositories, we usually use <code><a href="https://github.com/OCA/web/tree/17.0/web_responsive">web_responsive</a></code> that it's an addon from <a href="https://odoo-community.org/">OCA<a>, so your first repo should be <a href="https://github.com/OCA/web/">/OCA/web</a>. Remember that you have to be root to acces <code>/var/lib/docker/</code></p>
 <pre><code>cd /var/lib/docker/volumes/${instance}_odoo_modules/_data
 git clone -b $version https://github.com/$OWNER/$REPO
 exit</code></pre>
