@@ -80,7 +80,7 @@ ln -s /etc/nginx/sites-available/odoo-80 /etc/nginx/sites-enabled/odoo-80
 ```
 
 ### Set Proxy Mode
-Now it's time to end the `.env` configuration we talked about [before](Edit-the-env-file):
+Now it's time to end the `.env` configuration we talked about [here](Docker-Compose):
 
 ```bash
 nano .env
