@@ -84,6 +84,8 @@ Now it's time to end the `.env` configuration we talked about [here](Docker-Comp
 
 ```bash
 nano .env
+```
+```env
 PROXY_MODE=True
 ```
 
