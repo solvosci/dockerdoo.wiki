@@ -15,7 +15,7 @@ cd dockerdoo
 ```
 ## Clone Production or Test Instance
 
-We use this version, as it's configured to our needs and creates an Odoo image from scratch (you'll see the difference [later](https://github.com/solvosci/dockerdoo/wiki#dockerfile-vs-image)).
+We use this version, as it's configured to our needs and creates an Odoo image from scratch (you'll see the difference [later](Dockerfile-vs-Image)).
 
 ```bash
 git clone -b $Version https://github.com/solvosci/dockerdoo $instance-prod
@@ -39,7 +39,7 @@ ADMIN_PASSWORD=$new_password
 DBFILTER=^$instance.*$
 ```
 
-> ⚠️ The next variable should **only** be updated when [Nginx](https://nginx.org/) is fully configured as shown [here](https://github.com/solvosci/dockerdoo/wiki#install--configure-nginx):
+> ⚠️ The next variable should **only** be updated when [[Nginx]]:
 
 ```env
 PROXY_MODE=True
