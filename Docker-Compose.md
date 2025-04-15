@@ -1,3 +1,5 @@
+# Docker Compose
+
 ## Install Docker Compose
 
 First, you have to install [docker-compose](https://docs.docker.com/compose/), this will install Docker.
@@ -85,3 +87,10 @@ cd /var/lib/docker/volumes/${instance}_odoo_modules/_data
 git clone -b $version https://github.com/$OWNER/$REPO
 exit
 ```
+
+## Final Steps
+
+- Configure languages in Odoo
+- Install required modules
+- Customize environment as needed
+
