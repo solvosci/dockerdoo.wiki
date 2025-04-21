@@ -11,8 +11,10 @@ This guide walks you through deploying an Odoo instance using Docker, covering e
 - [Install & Configure Nginx](Nginx)
 - [Dockerfile vs Image](Dockerfile-vs-Image)
 - [Log Management](Log-Management)
+- [Known Errors](Known-Errors)
 
 ### TODO List
 - Extend Nginx setup (here are the basis)
 - Let's Encrypt integration
+- Extend Known Errors list
 
