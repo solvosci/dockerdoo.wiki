@@ -53,7 +53,7 @@ PROXY_MODE=True
 | Test        | 8269 | 8272   | 54322      |
 
 ## Build Docker Image and Start Container
-
+> ⚠️ Before this, go to line 117 and put `RUN pip3 install --upgrade setuptools`. It prevents zope.event error
 ```bash
 sudo docker-compose up -d
 ```
