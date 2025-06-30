@@ -64,4 +64,24 @@ This confirms the IP that containers can use to reach the host.
 | Parameter | Purpose | Fallback | Notes |
 | --- | --- | --- | --- |
 | report.url | Base URL for PDF rendering via wkhtmltopdf | Optional | Use it when web.base.url is not accessible from inside the container |
-| web.base.url |General base URL for external links | Used if report.url is not set | Must be reachable from wkhtmltopdf’s context |                          
+| web.base.url |General base URL for external links | Used if report.url is not set | Must be reachable from wkhtmltopdf’s context | 
+
+## Error: The 'zope.event' distribution was not found and is required by gevent
+
+### Description:
+This error occurs because the zope.event dependency required by the gevent package is not properly installed inside the container.
+
+### Solution:
+Edit the Dockerfile at line 117 to ensure setuptools is explicitly upgraded by adding the following command:
+
+`RUN pip3 install --upgrade setuptools \`
+
+After making this change, remove the existing container and rebuild the image to apply the fix:
+```bash
+docker-compose down
+docker-compose build --no-cache
+docker-compose up -d
+```
+
+### Prevention:
+Keeping package management tools (pip, setuptools, wheel) up to date in the container image helps prevent dependency conflicts and missing package errors during future installations.
