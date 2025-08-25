@@ -142,7 +142,7 @@ openssl genrsa 4096 > acct.key
 ```
 Domain private key
 ```
-openssl genrsa 4096 > **domain**.key
+openssl genrsa 4096 > $domain.key
 ```
 Fault the domain certificate request (the following line would fail), only if necessary
 ```
@@ -150,7 +150,7 @@ dd if=/dev/urandom of=/root/.rnd bs=256 count=1
 ```
 Request for the domain certificate domain
 ```
-openssl req -new -sha256 -key **domain**.es.key -subj "/CN=**domain**.es" > **domain**.es.csr
+openssl req -new -sha256 -key $domain.es.key -subj "/CN=$domain.es" > $domain.es.csr
 ```
 
 You now have the private key and the certificate request, among other things. From there, we download the script that allows us to create and recreate the final certificate:
@@ -161,12 +161,12 @@ wget -O - "https://raw.githubusercontent.com/diafygi/acme-tiny/master/acme_tiny.
 ```
 Generate the signed certificate against Let's Encrypt
 ```
-python3 acme_tiny.py --account-key ./acct.key --csr ./**domain**.es.csr --acme-dir /var/www/acme/ > ./signed.crt
+python3 acme_tiny.py --account-key ./acct.key --csr ./$domain.es.csr --acme-dir /var/www/acme/ > ./signed.crt
 ```
 Create the Nginx-compatible certificate (pem)
 ```
 wget -O - https://letsencrypt.org/certs/lets-encrypt-x3-cross-signed.pem > intermediate.pem
-cat signed.crt intermediate.pem > **domain**.es.pem
+cat signed.crt intermediate.pem > $domain.es.pem
 ```
 
 ```nginx
@@ -185,20 +185,20 @@ map $http_upgrade $connection_upgrade {
 # http -> https
 server {
   listen 80;
-  server_name **domain**.es;
+  server_name $domain.es;
   rewrite ^(.*) https://$host$1 permanent;
 }
 
 server {
   listen 443 ssl;
-  server_name **domain**;
+  server_name $domain;
   proxy_read_timeout 720s;
   proxy_connect_timeout 720s;
   proxy_send_timeout 720s;
 
   # SSL parameters
-  ssl_certificate /etc/nginx/ssl/**domain**.pem;
-  ssl_certificate_key /etc/nginx/ssl/**domain**.key;
+  ssl_certificate /etc/nginx/ssl/$domain.pem;
+  ssl_certificate_key /etc/nginx/ssl/$domain.key;
   ssl_session_timeout 30m;
   ssl_protocols TLSv1.2;
   ssl_ciphers ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:DHE-RSA-AES128-GCM-SHA256:DHE-RSA-AES256-GCM-SHA384;
@@ -240,5 +240,3 @@ server {
 }
 
 ```
-
-
