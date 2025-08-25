@@ -122,14 +122,60 @@ sudo ufw allow 80/tcp
 
 ## Let’s Encrypt
 
+For this to work, we need to ensure the destination route exists and then we can restart nginx:
+```
+mkdir /var/www/acme
+systemctl restart nginx
+```
+Next, the structure that will host the certificates and other items is created:
+```
+mkdir /etc/nginx/ssl/
+chmod 700 /etc/nginx/ssl/
+cd /etc/nginx/ssl/
+```
+
+At this point, you can create the different structures (from now on, the subdomain indicated is the example one, ariveira-odoo-ee.solvos.es):
+
+Certificate for the account we will "open" in Let's Encrypt
+```
+openssl genrsa 4096 > acct.key
+```
+Domain private key
+```
+openssl genrsa 4096 > **domain**.key
+```
+Fault the domain certificate request (the following line would fail), only if necessary
+```
+dd if=/dev/urandom of=/root/.rnd bs=256 count=1
+```
+Request for the domain certificate domain
+```
+openssl req -new -sha256 -key **domain**.es.key -subj "/CN=**domain**.es" > **domain**.es.csr
+```
+
+You now have the private key and the certificate request, among other things. From there, we download the script that allows us to create and recreate the final certificate:
+
+Download the signing tool
+```
+wget -O - "https://raw.githubusercontent.com/diafygi/acme-tiny/master/acme_tiny.py" > acme_tiny.py
+```
+Generate the signed certificate against Let's Encrypt
+```
+python3 acme_tiny.py --account-key ./acct.key --csr ./**domain**.es.csr --acme-dir /var/www/acme/ > ./signed.crt
+```
+Create the Nginx-compatible certificate (pem)
+```
+wget -O - https://letsencrypt.org/certs/lets-encrypt-x3-cross-signed.pem > intermediate.pem
+cat signed.crt intermediate.pem > **domain**.es.pem
+```
 
 ```nginx
 #odoo server
 upstream odoo {
-  server 127.0.0.1:8069;
+  server 127.0.0.1:8169;
 }
 upstream odoochat {
-  server 127.0.0.1:8072;
+  server 127.0.0.1:8172;
 }
 map $http_upgrade $connection_upgrade {
   default upgrade;
@@ -139,20 +185,20 @@ map $http_upgrade $connection_upgrade {
 # http -> https
 server {
   listen 80;
-  server_name $ip_or_vm;
+  server_name **domain**.es;
   rewrite ^(.*) https://$host$1 permanent;
 }
 
 server {
   listen 443 ssl;
-  server_name $ip_or_vm;
+  server_name **domain**;
   proxy_read_timeout 720s;
   proxy_connect_timeout 720s;
   proxy_send_timeout 720s;
 
   # SSL parameters
-  ssl_certificate /etc/ssl/nginx/server.crt;
-  ssl_certificate_key /etc/ssl/nginx/server.key;
+  ssl_certificate /etc/nginx/ssl/**domain**.pem;
+  ssl_certificate_key /etc/nginx/ssl/**domain**.key;
   ssl_session_timeout 30m;
   ssl_protocols TLSv1.2;
   ssl_ciphers ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:DHE-RSA-AES128-GCM-SHA256:DHE-RSA-AES256-GCM-SHA384;
@@ -192,6 +238,7 @@ server {
   gzip_types text/css text/scss text/plain text/xml application/xml application/json application/javascript;
   gzip on;
 }
+
 ```
 
 
