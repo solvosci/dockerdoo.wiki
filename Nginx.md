@@ -233,6 +233,10 @@ server {
 
     add_header Strict-Transport-Security "max-age=31536000; includeSubDomains";
   }
+  location /.well-known/acme-challenge/ {
+    alias /var/www/acme/;
+    try_files $uri =404;
+  }
 
   # common gzip
   gzip_types text/css text/scss text/plain text/xml application/xml application/json application/javascript;
