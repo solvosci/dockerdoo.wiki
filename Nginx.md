@@ -244,6 +244,7 @@ server {
 }
 ```
 Create cron to renewal
+```
 nano renewal.sh
 #!/bin/sh
 
@@ -252,12 +253,16 @@ python3 ./acme_tiny.py --account-key ./acct.key --csr ./domain.csr --acme-dir /v
 wget -O - https://letsencrypt.org/certs/lets-encrypt-x3-cross-signed.pem > intermediate.pem
 cat ./signed.crt ./intermediate.pem > ./domain.pem
 systemctl restart nginx
-
+```
+Give execution permission
+```
 chmod +x renewal.sh
-
+```
+At 6 in the morning on the 30th
+```
 crontab -e
 0 6 30 * * /etc/nginx/ssl/renewal.sh
-
+```
 
 
 
