@@ -117,6 +117,14 @@ sudo ufw allow 80/tcp
 
 ## Let’s Encrypt
 
+```
+location /.well-known/acme-challenge/ {
+	alias /var/www/acme/;
+	try_files $uri =404;
+}
+´´´
+
+
 ```nginx
 #odoo server
 upstream odoo {
