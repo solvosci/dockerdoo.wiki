@@ -66,6 +66,11 @@ server {
         add_header Strict-Transport-Security "max-age=31536000; includeSubDomains";
     }
 
+    location /.well-known/acme-challenge/ {
+	    alias /var/www/acme/;
+	    try_files $uri =404;
+    }
+
     gzip_types text/css text/scss text/plain text/xml application/xml application/json application/javascript;
     gzip on;
 }
@@ -116,13 +121,6 @@ sudo ufw allow 80/tcp
 ```
 
 ## Let’s Encrypt
-
-```
-location /.well-known/acme-challenge/ {
-	alias /var/www/acme/;
-	try_files $uri =404;
-}
-```
 
 
 ```nginx
