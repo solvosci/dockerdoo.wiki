@@ -134,7 +134,7 @@ chmod 700 /etc/nginx/ssl/
 cd /etc/nginx/ssl/
 ```
 
-At this point, you can create the different structures (from now on, the subdomain indicated is the example one, ariveira-odoo-ee.solvos.es):
+At this point, you can create the different structures:
 
 Certificate for the account we will "open" in Let's Encrypt
 ```
