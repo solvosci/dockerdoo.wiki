@@ -122,7 +122,7 @@ location /.well-known/acme-challenge/ {
 	alias /var/www/acme/;
 	try_files $uri =404;
 }
-´´´
+```
 
 
 ```nginx
