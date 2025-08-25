@@ -134,7 +134,7 @@ chmod 700 /etc/nginx/ssl/
 cd /etc/nginx/ssl/
 ```
 
-At this point, you can create the different structures:
+At this point, you can create the different structures (from now on, the subdomain indicated is the example one, ariveira-odoo-ee.solvos.es):
 
 Certificate for the account we will "open" in Let's Encrypt
 ```
@@ -150,7 +150,7 @@ dd if=/dev/urandom of=/root/.rnd bs=256 count=1
 ```
 Request for the domain certificate domain
 ```
-openssl req -new -sha256 -key $domain.es.key -subj "/CN=$domain.es" > $domain.es.csr
+openssl req -new -sha256 -key $domain.key -subj "/CN=$domain" > $domain.csr
 ```
 
 You now have the private key and the certificate request, among other things. From there, we download the script that allows us to create and recreate the final certificate:
@@ -161,12 +161,12 @@ wget -O - "https://raw.githubusercontent.com/diafygi/acme-tiny/master/acme_tiny.
 ```
 Generate the signed certificate against Let's Encrypt
 ```
-python3 acme_tiny.py --account-key ./acct.key --csr ./$domain.es.csr --acme-dir /var/www/acme/ > ./signed.crt
+python3 acme_tiny.py --account-key ./acct.key --csr ./$domain.csr --acme-dir /var/www/acme/ > ./signed.crt
 ```
 Create the Nginx-compatible certificate (pem)
 ```
 wget -O - https://letsencrypt.org/certs/lets-encrypt-x3-cross-signed.pem > intermediate.pem
-cat signed.crt intermediate.pem > $domain.es.pem
+cat signed.crt intermediate.pem > $domain.pem
 ```
 
 ```nginx
@@ -185,7 +185,7 @@ map $http_upgrade $connection_upgrade {
 # http -> https
 server {
   listen 80;
-  server_name $domain.es;
+  server_name $domain;
   rewrite ^(.*) https://$host$1 permanent;
 }
 
