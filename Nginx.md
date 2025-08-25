@@ -238,5 +238,22 @@ server {
   gzip_types text/css text/scss text/plain text/xml application/xml application/json application/javascript;
   gzip on;
 }
-
 ```
+Create cron to renewal
+nano renewal.sh
+#!/bin/sh
+
+cd /etc/nginx/ssl
+python3 ./acme_tiny.py --account-key ./acct.key --csr ./domain.csr --acme-dir /var/www/acme/ > ./signed.crt || exit
+wget -O - https://letsencrypt.org/certs/lets-encrypt-x3-cross-signed.pem > intermediate.pem
+cat ./signed.crt ./intermediate.pem > ./domain.pem
+systemctl restart nginx
+
+chmod +x renewal.sh
+
+crontab -e
+0 6 30 * * /etc/nginx/ssl/renewal.sh
+
+
+
+
