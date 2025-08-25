@@ -115,7 +115,7 @@ sudo ufw status
 sudo ufw allow 80/tcp
 ```
 
-
+## Let’s Encrypt
 
 ```nginx
 #odoo server
@@ -133,7 +133,7 @@ map $http_upgrade $connection_upgrade {
 # http -> https
 server {
   listen 80;
-  server_name odoo.mycompany.com;
+  server_name $ip_or_vm;
   rewrite ^(.*) https://$host$1 permanent;
 }
 
