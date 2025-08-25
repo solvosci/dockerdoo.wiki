@@ -13,7 +13,7 @@ First, remove the default archive (with Webmin or by command), and create one ca
 
 ```bash
 rm /etc/nginx/sites-available/default
-nano /etc/nginx/sites-available/odoo
+nano /etc/nginx/sites-available/odoo-80
 ```
 
 Paste the following (you must change `server_name` with the IP or VM name):
