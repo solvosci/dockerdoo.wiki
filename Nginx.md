@@ -207,6 +207,8 @@ server {
   # log
   access_log /var/log/nginx/odoo.access.log;
   error_log /var/log/nginx/odoo.error.log;
+  # file size upload
+  client_max_body_size 128M;
 
   # Redirect websocket requests to odoo gevent port
   location /websocket {
