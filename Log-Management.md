@@ -107,3 +107,17 @@ Local timestamps (e.g., 2025-04-15T08:00:00) will use your machine's time zone
 ```
 
 You can combine --since, --until, --tail, and --follow to fine-tune your log inspection.
+
+## Docker Logs - Compose Mode
+
+`docker-compose` has its own `logs` command option, that has the same options than standard `docker` command. The main differences are the following:
+
+* Commands need to be run within the folder that contains `docker-compose.xml` file.
+* Instead of calling with container name or id, service name, as defined in `docker-compose.yml` could be used (or nothing, if both services logs can be displayed). These services names are always `odoo` and `db`.
+* It doesn't support standard `docker logs` command options, such `since` and `until`.
+
+### Command examples
+```
+sudo docker-compose logs -f odoo                                 # Shows Odoo live logs
+sudo docker-compose logs --tail 100 odoo                         # Shows Odoo log last 100 lines
+```
