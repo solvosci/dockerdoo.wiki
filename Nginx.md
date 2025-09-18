@@ -182,11 +182,20 @@ map $http_upgrade $connection_upgrade {
   ''      close;
 }
 
-# http -> https
+# http -> https + Let's Encrypt challenge
 server {
   listen 80;
   server_name $domain;
-  rewrite ^(.*) https://$host$1 permanent;
+
+  location / {
+    rewrite ^(.*) https://$host$1 permanent;
+  }
+
+  location /.well-known/acme-challenge/ {
+    alias /var/www/acme/;
+    try_files $uri =404;
+  }
+
 }
 
 server {
@@ -234,10 +243,6 @@ server {
     proxy_pass http://odoo;
 
     add_header Strict-Transport-Security "max-age=31536000; includeSubDomains";
-  }
-  location /.well-known/acme-challenge/ {
-    alias /var/www/acme/;
-    try_files $uri =404;
   }
 
   # common gzip
