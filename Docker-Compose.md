@@ -91,6 +91,24 @@ Visit your server's `$IP_or_VMName` on port `8169` in a browser. If the database
 - **Email:** `admin`
 - **Password:** `$new_password`
 
+## Create Custom Delegated Directory
+
+Edit docker-compose.yml to indicate the new, more convenient location for working with the repositories:
+
+`nano docker-compose.yml`
+
+```env
+odoo:
+     volumes:
+      # Host paths (.ssh configuration)
+      - ~/.ssh/:/opt/odoo/.ssh/:cached
+      - ./custom:${ODOO_EXTRA_ADDONS}:delegated
+      # Named volumes
+      - odoo-data:${ODOO_DATA_DIR}
+      - odoo-testlogs:${ODOO_LOGS_DIR}
+      # - odoo-modules:${ODOO_EXTRA_ADDONS}
+```
+
 
 ## Clone Custom Modules
 Gitaggregator will be used to clone repositories. To do this, first create a new virtual environment within the custom folder to use Gitaggregator. Once created, install it:
