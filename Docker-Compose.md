@@ -47,10 +47,24 @@ PROXY_MODE=True
 
 ## Recommended Ports
 
+```bash
+nano docker-compose.yml
+```
+
 | Environment | HTTP | Gevent | PostgreSQL |
 |-------------|------|--------|------------|
 | Production  | 8169 | 8172   | 54321      |
 | Test        | 8269 | 8272   | 54322      |
+
+```env
+odoo:
+    ports:
+        - 8169:8069
+        - 8172:8072
+db:
+    ports:
+        - 54321:5432
+```
 
 ## Build Docker Image and Start Container
 > ⚠️ Before this, go to line 117 and put `RUN pip3 install --upgrade setuptools`. It prevents zope.event error
