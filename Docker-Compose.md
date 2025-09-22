@@ -93,73 +93,30 @@ Visit your server's `$IP_or_VMName` on port `8169` in a browser. If the database
 
 
 ## Clone Custom Modules
-You have two options to install, one by one, or by using one script. 
-For the first mode we'll use from [OCA](https://odoo-community.org/) the [`web`](https://github.com/OCA/web/) repo, as we usually install this to use [`web_responsive`](https://github.com/OCA/web/tree/17.0/web_responsive). Be sure you're root to access:
+Gitaggregator will be used to clone repositories. To do this, first create a new virtual environment within the custom folder to use Gitaggregator. Once created, install it:
 
-```bash
-cd var/lib/docker/volumes/${instance}_odoo_modules/_data
-git clone -b $version https://github.com/$OWNER/$REPO
-exit
+`pip install git-aggregator`
+
+Next, create a file called repos.yaml with the following syntax:
+
+```env
+./account-analytic:
+    remotes:
+        oca: https://github.com/OCA/account-analytic.git
+    merges:
+        - oca 17.0
+./product_attribute:
+    remotes:
+        oca: https://github.com/OCA/product-attribute.git
+    merges:
+        - oca 17.0
+        - oca refs/pull/105/head
+        - oca refs/pull/106/head
 ```
-If you have only a few repos, maybe you can use this option, but it is not the case, we recommend using the next script and add the repos on `repos.conf` file:
+The following command would be executed:
+`gitaggregate -c repos.yaml`
 
-First create files in `var/lib/docker/volumes/${instance}_odoo_modules/_data` with `nano`:
-
-* repos.conf
-```ini
-version=$ver.0
-
-[$org_name_1] #Solvosci
-repos=$repo_1,$repo_2,$repo_3
-
-[$org_name_1] #OCA
-repos=$repo_1,$repo_2,$repo_3
-```
-* clone_repos.sh
-
-```bash
-#!/bin/bash
-CONFIG_FILE="repos.conf"
-GLOBAL_VERSION=""
-
-add_repo() {
-    org=$1
-    repo=$2
-    ver=$3
-    if [ ! -d "$repo" ]; then
-        echo "Cloning ${repo} from ${org}..."
-        git clone -b "$ver" "https://github.com/${org}/${repo}.git"
-        echo "Done!"
-    else
-        echo "${repo} already exists, skipping..."
-    fi
-}
-
-current_org=""
-while IFS= read -r line || [[ -n "$line" ]]; do
-    [[ "$line" =~ ^\#.*$ || -z "$line" ]] && continue
-
-    if [[ "$line" =~ ^version=(.*)$ ]]; then
-        GLOBAL_VERSION="${BASH_REMATCH[1]}"
-    elif [[ "$line" =~ ^\[(.*)\]$ ]]; then
-        current_org="${BASH_REMATCH[1]}"
-    elif [[ "$line" =~ ^repos=(.*)$ ]]; then
-        IFS=',' read -ra repo_list <<< "${BASH_REMATCH[1]}"
-        for repo in "${repo_list[@]}"; do
-            add_repo "$current_org" "$repo" "$GLOBAL_VERSION"
-        done
-    fi
-done < "$CONFIG_FILE"
-```
-
-* Make this script executable and run it
-> Remember be in root
-```bash
-chmod +x clone_repos.sh
-./clone_repos.sh
-```
-
-Check that all repos where installed, you can run it again and it will say "$repo already exists, skipping..."
+Check that all repos where installed"
 ## Final Steps
 
 - Configure languages in Odoo
