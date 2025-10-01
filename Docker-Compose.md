@@ -12,13 +12,15 @@ sudo apt install docker-compose
 ```bash
 mkdir dockerdoo
 cd dockerdoo
+mkdir erp
+cd erp
 ```
 ## Clone Production or Test Instance
 
 We use this version, as it's configured to our needs and creates an Odoo image from scratch (you'll see the difference [later](Dockerfile-vs-Image)).
 
 ```bash
-git clone -b $Version https://github.com/solvosci/dockerdoo $instance-prod
+git clone -b $Version(main) https://github.com/iterativo-git/dockerdoo erp_prod(_test)
 ```
 
 Replace `$Version` with the Odoo version (e.g., `17.0`). `$instance` is usually the company name, followed by `-prod` or `-test`, depending on the environment.
@@ -36,7 +38,7 @@ Update the following variables:
 ```env
 WORKERS=4
 ADMIN_PASSWORD=$new_password
-DBFILTER=^$instance.*$
+DBFILTER=^erp_$instance.*$
 ```
 
 > ⚠️ The next variable should **only** be updated when [[Nginx]]:
