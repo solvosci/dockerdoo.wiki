@@ -36,19 +36,3 @@ To use Webmin remotely:
 ```bash
 ssh -L 10000:$ip_or_vm:10000 -N $user
 ```
-
-## Clone Custom Modules
-
-We usually use [`web_responsive`](https://github.com/OCA/web/tree/17.0/web_responsive) from the [OCA](https://odoo-community.org/). Be sure you're root to access:
-
-```bash
-cd /var/lib/docker/volumes/${instance}_odoo_modules/_data
-git clone -b $version https://github.com/$OWNER/$REPO
-exit
-```
-
-### Restart Odoo
-
-```bash
-sudo docker-compose down
-sudo docker-compose up -d
