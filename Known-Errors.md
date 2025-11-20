@@ -85,3 +85,16 @@ docker-compose up -d
 
 ### Prevention:
 Keeping package management tools (pip, setuptools, wheel) up to date in the container image helps prevent dependency conflicts and missing package errors during future installations.
+
+## Missing 'phonenumbers' dependency
+When installing 18.0 version you can encounter that missing dependency. It's easy to fix:
+
+On Dockerfile, add `phonenumbers` before odoo instalation, on line 147.
+
+then,
+```bash
+docker-compose down
+docker-compose build --no-cache
+docker-compose up -d
+```
+It should work again. 
