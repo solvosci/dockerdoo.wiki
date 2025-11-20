@@ -11,21 +11,14 @@ sudo -i
 ## Install Webmin
 
 ```bash
-wget -qO- http://www.webmin.com/jcameron-key.asc | gpg --dearmor -o /usr/share/keyrings/webmin.gpg
-nano /etc/apt/sources.list.d/webmin.list
-```
-
-Add this line:
-
-```text
-deb [signed-by=/usr/share/keyrings/webmin.gpg] http://download.webmin.com/download/repository sarge contrib
+curl -o webmin-setup-repo.sh https://raw.githubusercontent.com/webmin/webmin/master/webmin-setup-repo.sh
+sudo sh webmin-setup-repo.sh
 ```
 
 Then install:
 
 ```bash
-apt update
-apt install webmin
+sudo apt-get install webmin --install-recommends
 ```
 
 ## Access Webmin
