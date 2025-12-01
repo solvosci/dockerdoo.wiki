@@ -9,7 +9,7 @@ apt install nginx
 ```
 
 ### Create Site Config
-First, remove the default archive (with Webmin or by command), and create one called `odoo-80`:
+First, remove the default archive (with Webmin or by command), and create one called `odoo-80` (for _test use odoo-82) :
 
 ```bash
 rm /etc/nginx/sites-available/default
@@ -20,10 +20,10 @@ Paste the following (you must change `server_name` with the IP or VM name):
 
 ```nginx
 # odoo server
-upstream odoo {
+upstream odoo {              #When doing erp_test change to odoo-test
     server 127.0.0.1:8169;
 }
-upstream odoochat {
+upstream odoochat {          #When doing erp_test change to odoochat-test
     server 127.0.0.1:8172;
 }
 map $http_upgrade $connection_upgrade {
@@ -40,8 +40,8 @@ server {
     client_max_body_size 128M;
     large_client_header_buffers 16 32k;
 
-    access_log /var/log/nginx/odoo.access.log;
-    error_log /var/log/nginx/odoo.error.log;
+    access_log /var/log/nginx/odoo.access.log;      #odoo-test.access.log
+    error_log /var/log/nginx/odoo.error.log;        #odoo-test.error.log
 
     location /websocket {
         proxy_pass http://odoochat;
@@ -140,7 +140,7 @@ Certificate for the account we will "open" in Let's Encrypt
 ```
 openssl genrsa 4096 > acct.key
 ```
-Domain private key
+Domain private key  (When doing test config, repeat from this point if also have HTTPS, remember change $domain)
 ```
 openssl genrsa 4096 > $domain.key
 ```
@@ -168,13 +168,13 @@ Create the Nginx-compatible certificate (pem)
 wget -O - https://letsencrypt.org/certs/lets-encrypt-x3-cross-signed.pem > intermediate.pem
 cat signed.crt intermediate.pem > $domain.pem
 ```
-
+> ⚠️ Change all $domain with real domain e.g. solvos-odoo.es:
 ```nginx
 #odoo server
-upstream odoo {
+upstream odoo {             #When doing erp_test change to odoo-test
   server 127.0.0.1:8169;
 }
-upstream odoochat {
+upstream odoochat {         #When doing erp_test change to odoochat-test
   server 127.0.0.1:8172;
 }
 map $http_upgrade $connection_upgrade {
@@ -214,14 +214,14 @@ server {
   ssl_prefer_server_ciphers off;
 
   # log
-  access_log /var/log/nginx/odoo.access.log;
-  error_log /var/log/nginx/odoo.error.log;
+  access_log /var/log/nginx/odoo.access.log;    #odoo-test.access.log
+  error_log /var/log/nginx/odoo.error.log;      #odoo-test.error.log
   # file size upload
   client_max_body_size 128M;
 
   # Redirect websocket requests to odoo gevent port
   location /websocket {
-    proxy_pass http://odoochat;
+    proxy_pass http://odoochat;                 #odoochat-test
     proxy_set_header Upgrade $http_upgrade;
     proxy_set_header Connection $connection_upgrade;
     proxy_set_header X-Forwarded-Host $http_host;
