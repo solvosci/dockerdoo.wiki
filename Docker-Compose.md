@@ -149,7 +149,7 @@ Once created, install it:
 
 Next, create a file called repos_(OCA/SLV).yaml on dockerdoo/erp/erp_prod(test)/custom with the following syntax:
 
-```env
+```yaml
 ./account-analytic:
     remotes:
         oca: https://github.com/OCA/account-analytic.git
