@@ -170,7 +170,251 @@ The following command would be executed on `custom/`:
 If needed only specific repo use:
 `-d $repo/
 
-Check that all repos where installed"
+Check that all repos where installed.
+## Usual installed repos from OCA
+This is an example of a repos_OCA.yaml file that had all repos that we need and use:
+```env
+./account-analytic:
+    remotes:
+        oca: https://github.com/OCA/account-analytic.git
+    merges:
+        - oca 18.0  
+
+    fetch_all:
+        - oca
+
+./account-financial-reporting:
+    remotes:
+        oca: https://github.com/OCA/account-financial-reporting.git
+    merges:
+        - oca 18.0  
+    fetch_all:
+        - oca
+
+./account-financial-tools:
+    remotes:
+        oca: https://github.com/OCA/account-financial-tools.git
+    merges:
+        - oca 18.0  
+    fetch_all:
+        - oca
+
+./account-invoice-reporting:
+    remotes:
+        oca: https://github.com/OCA/account-invoice-reporting.git
+    merges:
+        - oca 18.0  
+    fetch_all:
+        - oca
+
+./account-invoicing:
+    remotes:
+        oca: https://github.com/OCA/account-invoicing.git
+    merges:
+        - oca 18.0  
+    fetch_all:
+        - oca
+
+./account-payment:
+    remotes:
+        oca: https://github.com/OCA/account-payment.git
+    merges:
+        - oca 18.0  
+    fetch_all:
+        - oca
+
+./account-reconcile:
+    remotes:
+        oca: https://github.com/OCA/account-reconcile.git
+    merges:
+        - oca 18.0  
+    fetch_all:
+        - oca
+
+./bank-payment:
+    remotes:
+        oca: https://github.com/OCA/bank-payment.git
+    merges:
+        - oca 18.0  
+    fetch_all:
+        - oca
+
+./bank-statement-import:
+    remotes:
+        oca: https://github.com/OCA/bank-statement-import.git
+    merges:
+        - oca 18.0  
+    fetch_all:
+        - oca
+
+./calendar:
+    remotes:
+        oca: https://github.com/OCA/calendar.git
+    merges:
+        - oca 18.0
+    fetch_all:
+        - oca
+
+./community-data-files:
+    remotes:
+        oca: https://github.com/OCA/community-data-files.git
+    merges:
+        - oca 18.0  
+    fetch_all:
+        - oca
+
+./contract:
+    remotes:
+        oca: https://github.com/OCA/contract.git
+    merges:
+        - oca 18.0  
+    fetch_all:
+        - oca
+
+./crm:
+    remotes:
+        oca: https://github.com/OCA/crm.git
+    merges:
+        - oca 18.0  
+    fetch_all:
+        - oca
+
+./edi:
+    remotes:
+        oca: https://github.com/OCA/edi.git 
+    merges:
+        - oca 18.0
+    fetch_all:
+        - oca 18.0
+
+./edi-framework:
+    remotes:
+        oca: https://github.com/OCA/edi-framework.git 
+    merges:
+        - oca 18.0
+    fetch_all:
+        - oca 18.0
+
+./helpdesk:
+    remotes:
+        oca: https://github.com/OCA/helpdesk.git
+    merges:
+        - oca 18.0  
+    fetch_all:
+        - oca
+
+./hr:
+    remotes:
+        oca: https://github.com/OCA/hr.git
+    merges:
+        - oca 18.0  
+    fetch_all:
+        - oca
+
+./hr-attendance:
+    remotes:
+        oca: https://github.com/OCA/hr-attendance.git
+    merges:
+        - oca 18.0  
+    fetch_all:
+        - oca
+
+./hr-expense:
+    remotes:
+        oca: https://github.com/OCA/hr-expense.git
+    merges:
+        - oca 18.0  
+    fetch_all:
+        - oca
+
+./hr-holidays:
+    remotes:
+        oca: https://github.com/OCA/hr-holidays.git
+    merges:
+        - oca 18.0  
+    fetch_all:
+        - oca
+
+./l10n-spain:
+    remotes:
+        oca: https://github.com/OCA/l10n-spain.git
+    merges:
+        - oca 18.0  
+    fetch_all:
+        - oca
+
+./mis-builder:
+    remotes:
+        oca: https://github.com/OCA/mis-builder.git
+    merges:
+        - oca 18.0  
+    fetch_all:
+        - oca
+
+./payroll:
+    remotes:
+        oca: https://github.com/OCA/payroll.git
+    merges:
+        - oca 18.0  
+    fetch_all:
+        - oca
+
+./project:
+    remotes:
+        oca: https://github.com/OCA/project.git
+    merges:
+        - oca 18.0
+    fetch_all:
+        - oca
+
+./project-reporting:
+    remotes:
+        oca: https://github.com/OCA/project-reporting.git
+    merges:
+        - oca 18.0  
+    fetch_all:
+        - oca
+
+./report-engine:
+    remotes:
+        oca: https://github.com/OCA/reporting-engine.git
+    merges:
+        - oca 18.0
+    fetch_all:
+        - oca
+
+./server-tools:
+    remotes:
+        oca: https://github.com/OCA/server-tools.git 
+    merges:
+        - oca 18.0
+    fetch_all:
+        - oca
+
+./server-ux:
+    remotes:
+        oca: https://github.com/OCA/server-ux.git 
+    merges:
+        - oca 18.0
+    fetch_all:
+        - oca
+
+./stock-logistics-workflow:
+    remotes:
+        oca: https://github.com/OCA/stock-logistics-workflow.git
+    merges:
+        - oca 18.0
+    fetch_all:
+        - oca
+
+./web:
+    remotes:
+        oca:  https://github.com/OCA/web.git
+    merges:
+        - oca 18.0
+    fetch_all:
+        - oca
+```
 ## Final Steps
 
 - Configure languages in Odoo
