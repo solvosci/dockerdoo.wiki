@@ -64,12 +64,15 @@ nano docker-compose.yml
 ```env
 odoo:
     ports:
-        - 8169:8069
-        - 8172:8072
+        - 127.0.0.1:8169:8069
+        - 127.0.0.1:8172:8072
 db:
     ports:
-        - 54321:5432
+        - 127.0.0.1:54321:5432
 ```
+
+_**NOTE**_: these ports should be only accessed from host (Odoo ports by Ngnix; Postgres port by pgAdmin through a SSH tunnel). This is why `127.0.0.1` restriction must be added. Otherwise, Docker engine could open such ports across system firewall and cause a system vulnerability!
+
 ## Adapt to Docker Version
 Before continue, it's needed some adaptations on .env that depends on which version 
 
